@@ -7,13 +7,31 @@
     </button>
     <div class="collapse navbar-collapse" id="mainMenu">
       <ul class="navbar-nav me-auto">
-        <li class="nav-item">
+        <li class="nav-item" *ngIf="hasRole('ADMIN')">
           <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
         </li>
         <li class="nav-item">
           <a class="nav-link" routerLink="/customers" routerLinkActive="active">Customers</a>
         </li>
       </ul>
+
+      <ul class="navbar-nav" *ngIf="profile; else loginTemplate">
+        <li class="nav-item dropdown">
+          <button class="nav-link dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <i class="bi bi-person-circle"></i> {{ profile.username }}
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><button class="dropdown-item" type="button" (click)="handleAccount()">My account</button></li>
+            <li><button class="dropdown-item" type="button" (click)="handleLogout()">Logout</button></li>
+          </ul>
+        </li>
+      </ul>
+      <ng-template #loginTemplate>
+        <div class="d-flex gap-2">
+          <button class="btn btn-outline-secondary" type="button" (click)="handleRegister()">Register</button>
+          <button class="btn btn-success" type="button" (click)="handleLogin()">Login</button>
+        </div>
+      </ng-template>
     </div>
   </div>
 </nav>
