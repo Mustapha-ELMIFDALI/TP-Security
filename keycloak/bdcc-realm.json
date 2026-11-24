@@ -1,0 +1,127 @@
+{
+  "realm": "bdcc-realm",
+  "enabled": true,
+  "registrationAllowed": true,
+  "resetPasswordAllowed": true,
+  "rememberMe": true,
+  "loginWithEmailAllowed": true,
+  "accessTokenLifespan": 600,
+  "ssoSessionIdleTimeout": 3600,
+  "ssoSessionMaxLifespan": 36000,
+  "passwordPolicy": "length(8) and digits(1) and upperCase(1) and specialChars(1) and notUsername and passwordHistory(3)",
+  "roles": {
+    "realm": [
+      {
+        "name": "USER",
+        "description": "Utilisateur simple"
+      },
+      {
+        "name": "ADMIN",
+        "description": "Administrateur"
+      },
+      {
+        "name": "offline_access"
+      },
+      {
+        "name": "uma_authorization"
+      },
+      {
+        "name": "default-roles-bdcc-realm",
+        "composite": true,
+        "composites": {
+          "realm": [
+            "offline_access",
+            "uma_authorization",
+            "USER"
+          ],
+          "client": {
+            "account": [
+              "view-profile",
+              "manage-account"
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "defaultRole": {
+    "name": "default-roles-bdcc-realm"
+  },
+  "clients": [
+    {
+      "clientId": "app-test",
+      "name": "Client confidentiel pour les tests Postman (partie 1)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": false,
+      "secret": "39d46b4fdf67549a72402e41cb749a87",
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ]
+    },
+    {
+      "clientId": "ecom-client-ang",
+      "name": "Frontend Angular (partie 2)",
+      "enabled": true,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "redirectUris": [
+        "http://localhost:4200/*"
+      ],
+      "webOrigins": [
+        "http://localhost:4200"
+      ],
+      "attributes": {
+        "post.logout.redirect.uris": "http://localhost:4200/*"
+      }
+    }
+  ],
+  "users": [
+    {
+      "username": "user1",
+      "email": "user1@gmail.com",
+      "emailVerified": true,
+      "firstName": "Mohamed",
+      "lastName": "User1",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "createdDate": 1795514400000,
+          "secretData": "{\"value\":\"fFHbcDG01pUeufqNdlTLfHMqzsL3Ujoj/3wYGKae38pn6tcRe7xbkyXpk/fWZ30Z+YF9hN3SDVVoQoKizy7KuA==\",\"salt\":\"1RKgP/UwhqcIpmqU+gZgrQ==\",\"additionalParameters\":{}}",
+          "credentialData": "{\"hashIterations\":27500,\"algorithm\":\"pbkdf2-sha256\",\"additionalParameters\":{}}"
+        }
+      ],
+      "realmRoles": [
+        "default-roles-bdcc-realm",
+        "USER"
+      ]
+    },
+    {
+      "username": "user2",
+      "email": "user2@gmail.com",
+      "emailVerified": true,
+      "firstName": "Yassine",
+      "lastName": "User2",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "createdDate": 1795514400000,
+          "secretData": "{\"value\":\"qRH/q+aTcMApE4Di83ZtcwwHGGEkxFZ2Bs5Il/iOl2M4XUDRp3r/LZimfg8ly328J3AOiar3vYQZSeIue1QbLw==\",\"salt\":\"h5BTmPG911gc2U+spKun2g==\",\"additionalParameters\":{}}",
+          "credentialData": "{\"hashIterations\":27500,\"algorithm\":\"pbkdf2-sha256\",\"additionalParameters\":{}}"
+        }
+      ],
+      "realmRoles": [
+        "default-roles-bdcc-realm",
+        "USER",
+        "ADMIN"
+      ]
+    }
+  ]
+}
