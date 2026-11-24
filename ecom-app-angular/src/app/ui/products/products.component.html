@@ -1,0 +1,24 @@
+<div class="card">
+  <div class="card-header">Products</div>
+  <div class="card-body">
+    <div class="alert alert-danger" *ngIf="errorMessage">{{ errorMessage }}</div>
+    <table class="table" *ngIf="products">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th class="text-end">Price</th>
+          <th class="text-end">Quantity</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of products">
+          <td>{{ p.id }}</td>
+          <td>{{ p.name }}</td>
+          <td class="text-end">{{ p.price | number: '1.2-2' }}</td>
+          <td class="text-end">{{ p.quantity }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
